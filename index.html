@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bin · 把大模型做成真正能用的产品</title>
+<meta name="description" content="Bin 的产品作品集：BinAi 跨境电商工作台、ComicFlow AI 漫剧流水线、CopyCraft 轻墨、游果短戏。">
+<style>
+  :root {
+    --ink: #111318;
+    --muted: #5c6370;
+    --line: #e6e8ee;
+    --paper: #ffffff;
+    --tint: #f5f6f8;
+    --warm: #f7f4ee;
+    --dark: #090a0f;
+    --dark-2: #12141d;
+    --dark-line: #232736;
+    --blue: #2563eb;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Top Bar ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid rgba(17, 19, 24, 0.06);
+  }
+  nav .wrap {
+    height: 100%; display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: inline-block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    padding: 7px 16px; border-radius: 999px; background: var(--ink); color: #fff !important;
+    font-size: 13px; font-weight: 600; transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: min(86vh, 720px);
+    padding: 132px 0 88px;
+    display: flex; align-items: center; text-align: center;
+    background: radial-gradient(65% 55% at 50% 0%, #eef4ff 0%, #ffffff 72%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    padding: 6px 14px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0,0,0,.03);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 6.8vw, 82px);
+    font-weight: 800; line-height: 1.08; letter-spacing: -2.2px;
+    max-width: 860px; margin: 0 auto 22px;
+  }
+  .hero h1 span {
+    background: linear-gradient(120deg, #111318 10%, #2563eb 90%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: clamp(17px, 2vw, 21px); color: var(--muted);
+    max-width: 600px; margin: 0 auto 38px;
+  }
+  .hero-nav {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  }
+  .pill-btn {
+    padding: 11px 20px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    transition: all .2s;
+  }
+  .pill-btn:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+  .pill-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* ---------- Full-Screen Product Chapters ---------- */
+  .chapter {
+    min-height: min(100vh, 920px);
+    padding: 104px 0;
+    display: flex; align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .chapter.tint { background: var(--tint); }
+  .chapter.warm { background: var(--warm); }
+  .chapter.dark {
+    background: radial-gradient(70% 50% at 50% 0%, #1a1829 0%, var(--dark) 75%);
+    color: #fff; border-top-color: #1a1c26;
+  }
+  .ch-head { text-align: center; max-width: 840px; margin: 0 auto 48px; }
+  .ch-tag {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.6px;
+    color: var(--blue); margin-bottom: 12px;
+  }
+  .chapter.dark .ch-tag { color: var(--amber); }
+  .ch-head h2 {
+    font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.12;
+    letter-spacing: -1.5px; margin-bottom: 14px;
+  }
+  .ch-head p { font-size: 18px; color: var(--muted); }
+  .chapter.dark .ch-head p { color: #9ca3b5; }
+
+  /* Product Stage Frame */
+  .stage {
+    background: #fff;
+    border: 1px solid rgba(17, 19, 24, 0.08);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 80px rgba(17, 19, 24, 0.09);
+    overflow: hidden;
+  }
+  .chapter.dark .stage {
+    background: var(--dark-2);
+    border-color: var(--dark-line);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+  }
+  .chrome {
+    height: 40px; padding: 0 16px;
+    display: flex; align-items: center; gap: 7px;
+    border-bottom: 1px solid var(--line); background: #fafbfc;
+    font-size: 12.5px; color: var(--muted); font-weight: 600;
+  }
+  .chapter.dark .chrome {
+    background: #171923; border-bottom-color: var(--dark-line); color: #8c93a8;
+  }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .chrome i:nth-child(1) { background: #ff5f57; }
+  .chrome i:nth-child(2) { background: #febc2e; }
+  .chrome i:nth-child(3) { background: #28c840; }
+  .chrome span { margin-left: 8px; }
+
+  /* 3 key highlights under each stage */
+  .points {
+    margin-top: 34px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .pt { padding: 4px 8px; }
+  .pt b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .pt span { font-size: 14.5px; color: var(--muted); }
+  .chapter.dark .pt span { color: #9ca3b5; }
+
+  /* ---------- Chapter 1: BinAi ---------- */
+  .binai-grid {
+    display: grid; grid-template-columns: 340px 1fr; min-height: 440px;
+  }
+  .sku-panel {
+    padding: 24px; border-right: 1px solid var(--line); background: #fcfcfd;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sku-photo {
+    aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); background: #fff;
+  }
+  .sku-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .sku-meta h4 { font-size: 15.5px; margin-bottom: 4px; }
+  .sku-meta p { font-size: 13px; color: var(--muted); }
+  .ok-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    font-size: 12px; font-weight: 600; color: #059669;
+    background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;
+  }
+  .qa-panel {
+    padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  }
+  .qa-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qa-btn {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--line); background: #fff; color: var(--muted); transition: .18s;
+  }
+  .qa-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .qa-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .qa-box {
+    background: var(--tint); border-radius: 16px; padding: 22px; flex: 1;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .qa-q {
+    align-self: flex-end; background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 16px 16px 4px 16px; font-size: 14.5px; font-weight: 500;
+  }
+  .qa-a {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
+    padding: 16px 18px; font-size: 15px; line-height: 1.75;
+  }
+  .cite {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    background: #dbeafe; color: var(--blue); border-radius: 4px; padding: 0 5px; margin: 0 2px;
+  }
+  .qa-sources {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px;
+    border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted);
+  }
+  .qa-sources span { background: var(--tint); padding: 3px 9px; border-radius: 6px; }
+
+  /* ---------- Chapter 2: ComicFlow ---------- */
+  .comic-viewport {
+    position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+  }
+  .comic-viewport img {
+    width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease;
+  }
+  .comic-overlay {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 56px 28px 24px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .82));
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  }
+  .comic-cap b { display: block; font-size: 18px; color: #fff; margin-bottom: 4px; }
+  .comic-cap span { font-size: 14px; color: #d1d5db; }
+  .play-btn {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.14); backdrop-filter: blur(8px);
+    color: #fff; font-size: 13.5px; font-weight: 600;
+  }
+  .play-btn:hover { background: rgba(255,255,255,.25); }
+  .filmstrip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    padding: 16px; background: #0e1018; border-top: 1px solid var(--dark-line);
+  }
+  .frame-btn {
+    border: 2px solid transparent; border-radius: 10px; overflow: hidden;
+    background: #171a26; padding: 0; text-align: left; transition: .2s; opacity: .62;
+  }
+  .frame-btn:hover { opacity: .9; }
+  .frame-btn.active { border-color: var(--amber); opacity: 1; }
+  .frame-btn img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .frame-btn small { display: block; padding: 7px 10px; font-size: 12px; color: #d1d5db; font-weight: 600; }
+
+  /* ---------- Chapter 3: CopyCraft ---------- */
+  .cc-stage { padding: 32px; background: #fbfaf7; }
+  .cc-grid { display: grid; grid-template-columns: 0.95fr 1.25fr 0.95fr; gap: 22px; align-items: stretch; }
+  .cc-card {
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(0,0,0,.06); display: flex; flex-direction: column;
+  }
+  .cc-xhs {
+    background: linear-gradient(155deg, #ff7b6b 0%, #e84874 100%);
+    color: #fff; padding: 26px 22px; justify-content: space-between; min-height: 360px;
+  }
+  .cc-xhs .k { font-size: 12px; opacity: .85; font-weight: 600; letter-spacing: 1px; }
+  .cc-xhs h4 { font-size: 26px; line-height: 1.3; margin: 16px 0; }
+  .cc-xhs ul { list-style: none; font-size: 14px; opacity: .94; display: flex; flex-direction: column; gap: 8px; }
+  .cc-mp { background: #fff; padding: 24px; justify-content: space-between; }
+  .cc-mp .k { font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 10px; }
+  .cc-mp h4 { font-size: 19px; line-height: 1.4; margin-bottom: 12px; }
+  .cc-mp p { font-size: 13.5px; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
+  .cc-mp .quote {
+    border-left: 3px solid var(--emerald); padding: 8px 12px; background: #f4fbf7;
+    font-size: 13px; color: #245c43; border-radius: 0 8px 8px 0;
+  }
+  .cc-dy {
+    background: #12131a; color: #9ca3b5; padding: 24px 20px; justify-content: space-between;
+  }
+  .cc-dy .k { font-size: 12px; color: #f59e0b; font-weight: 700; }
+  .cc-dy .lines { margin: 18px 0; font-size: 16px; line-height: 2; }
+  .cc-dy .lines b { color: #fff; font-size: 19px; display: block; }
+  .cc-dy .speed { font-size: 12px; color: #6b7280; display: flex; justify-content: space-between; }
+
+  /* ---------- Chapter 4: Youguo Short Games ---------- */
+  .game-grid { display: grid; grid-template-columns: 1.45fr 1fr; }
+  .game-view { position: relative; background: #0f172a; }
+  .game-view img { width: 100%; height: 100%; object-fit: cover; min-height: 380px; }
+  .game-pill {
+    position: absolute; left: 16px; top: 16px;
+    background: rgba(15, 23, 42, .78); backdrop-filter: blur(8px);
+    color: #fff; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  }
+  .game-agent {
+    padding: 24px; background: #fcfcfd; border-left: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .game-agent h4 { font-size: 15px; margin-bottom: 10px; }
+  .cmd-list { display: flex; flex-direction: column; gap: 8px; }
+  .cmd-btn {
+    text-align: left; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); transition: .18s;
+  }
+  .cmd-btn:hover { border-color: var(--blue); }
+  .cmd-btn.active { background: #eff6ff; border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  .diff-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; line-height: 1.7;
+  }
+  .diff-box .del { color: #fca5a5; }
+  .diff-box .add { color: #86efac; }
+  .diff-box .ok { color: #94a3b8; font-family: inherit; margin-top: 8px; font-size: 12px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--dark); color: #fff; padding: 96px 0 48px; text-align: center;
+  }
+  footer h2 {
+    font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -1.2px; margin-bottom: 16px;
+  }
+  footer p { color: #9ca3b5; font-size: 17px; max-width: 520px; margin: 0 auto 32px; }
+  .foot-cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .foot-btn {
+    padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    border: 1px solid #303547; color: #fff; transition: .2s;
+  }
+  .foot-btn.primary { background: #fff; color: var(--ink); border-color: #fff; }
+  .foot-btn:hover { opacity: .88; transform: translateY(-2px); }
+  .foot-meta {
+    margin-top: 72px; padding-top: 24px; border-top: 1px solid #1e2230;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13.5px; color: #6e758a;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px) {
+    .binai-grid, .cc-grid, .game-grid { grid-template-columns: 1fr; }
+    .sku-panel { border-right: none; border-bottom: 1px solid var(--line); }
+    .sku-photo { max-width: 240px; }
+    .game-agent { border-left: none; border-top: 1px solid var(--line); }
+    .points { grid-template-columns: 1fr; gap: 16px; }
+    .filmstrip { grid-template-columns: repeat(2, 1fr); }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .chapter { padding: 84px 0; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i> Bin · 作品集</a>
+    <div class="nav-links">
+      <a href="#binai">BinAi</a>
+      <a href="#comicflow">ComicFlow</a>
+      <a href="#copycraft">轻墨</a>
+      <a href="#youguo">游果短戏</a>
+      <a class="nav-cta" href="#contact">联系我</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-badge">Bin · AI 全栈开发者</div>
+    <h1>做<span>真正能跑</span>的<br>AI 产品。</h1>
+    <p>从前端交互、后端接口到模型编排与服务器部署，独立交付。下面是我做的四个项目。</p>
+    <div class="hero-nav">
+      <a class="pill-btn primary" href="#binai">01 BinAi 电商工作台</a>
+      <a class="pill-btn" href="#comicflow">02 ComicFlow AI 漫剧</a>
+      <a class="pill-btn" href="#copycraft">03 轻墨排版</a>
+      <a class="pill-btn" href="#youguo">04 游果短戏</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 BINAI ================= -->
+<section class="chapter tint" id="binai">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-tag">01 · BINAI 跨境电商 AI 工作台</div>
+      <h2>问商品资料，句句带出处。</h2>
+      <p>接在成熟电商 ERP 之上的 AI 工作台：商品说明书变知识库，多平台刊登前自动跑合规规则。</p>
+    </div>
+
+    <div class="stage">
+      <div class="chrome"><i></i><i></i><i></i><span>BinAi · 商品知识库 &amp; 规则校验</span></div>
+      <div class="binai-grid">
+        <div class="sku-panel">
+          <div class="sku-photo">
+            <img src="assets/product.jpg" alt="户外便携储能电源商品图">
+          </div>
+          <div class="sku-meta">
+            <h4>户外便携储能电源 · A2 Pro</h4>
+            <p>SKU-A2-1000W · 已入库 4 份文档</p>
+            <div class="ok-badge">✓ Amazon US 刊登规则校验通过</div>
+          </div>
+        </div>
+
+        <div class="qa-panel">
+          <div class="qa-presets" id="qa-tabs">
+            <button class="qa-btn active" data-i="0">保修政策怎么说？</button>
+            <button class="qa-btn" data-i="1">能接太阳能板吗？</button>
+            <button class="qa-btn" data-i="2">上架前有什么合规风险？</button>
+          </div>
+          <div class="qa-box">
+            <div class="qa-q" id="qa-q">这款户外电源保修多久？</div>
+            <div class="qa-a">
+              <div id="qa-a">整机提供 <b>24 个月</b>标准质保<span class="cite">1</span>，磷酸铁锂电芯额外享有 <b>36 个月</b>质保<span class="cite">2</span>；非官方适配器导致的损坏不在免费保修范围内<span class="cite">2</span>。</div>
+              <div class="qa-sources" id="qa-src">
+                <span>📄 产品说明书_v3.pdf · P12</span>
+                <span>📄 售后质保政策.docx · 第 4 条</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="pt"><b>混合检索 + 引用溯源</b><span>向量与关键词双路召回再重排，每条回答可跳回原文段落，减少胡说。</span></div>
+      <div class="pt"><b>规则库只读试跑</b><span>新规则上线前可拿真实草稿预览校验结果，不污染线上数据与审计记录。</span></div>
+      <div class="pt"><b>多服务统一入口</b><span>React 19 + Fastify / FastAPI + pgvector + MinIO，Nginx 统一鉴权。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 COMICFLOW ================= -->
+<section class="chapter dark" id="comicflow">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-tag">02 · COMICFLOW AI 漫剧流水线</div>
+      <h2>一段小说，自动出成片。</h2>
+      <p>拆章、分镜生成、配音到 FFmpeg 合成导出，全程由异步任务队列驱动，已部署阿里云。</p>
+    </div>
+
+    <div class="stage">
+      <div class="chrome"><i></i><i></i><i></i><span>ComicFlow · 第 01 集《雨夜快递》分镜预览</span></div>
+      <div class="comic-viewport">
+        <img id="comic-img" src="assets/comic-1.jpg" alt="AI 漫剧分镜预览">
+        <div class="comic-overlay">
+          <div class="comic-cap">
+            <b id="comic-title">镜头 01 · 雨夜霓虹街道</b>
+            <span id="comic-sub">“雨越下越大，最后一件加急件必须在零点前送到。”</span>
+          </div>
+          <button class="play-btn" id="comic-play">▶ 自动轮播分镜</button>
+        </div>
+      </div>
+      <div class="filmstrip" id="comic-strip">
+        <button class="frame-btn active" data-i="0">
+          <img src="assets/comic-1.jpg" alt="分镜 1"><small>01 · 霓虹雨夜</small>
+        </button>
+        <button class="frame-btn" data-i="1">
+          <img src="assets/comic-2.jpg" alt="分镜 2"><small>02 · 发光包裹</small>
+        </button>
+        <button class="frame-btn" data-i="2">
+          <img src="assets/comic-3.jpg" alt="分镜 3"><small>03 · 特写惊愕</small>
+        </button>
+        <button class="frame-btn" data-i="3">
+          <img src="assets/comic-4.jpg" alt="分镜 4"><small>04 · 金光雨巷</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="pt"><b>异步队列 + 幂等防重</b><span>FastAPI + Celery + Redis 托管长耗时生成，超时只核实不重复扣费。</span></div>
+      <div class="pt"><b>多模型适配与降级</b><span>Provider Adapter 隔离各模型服务，支持本地 Mock 验收与故障降级。</span></div>
+      <div class="pt"><b>对象存储原子导出</b><span>FFmpeg 音画合成后原子发布到对象存储，通过短时签名链接安全下载。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 COPYCRAFT ================= -->
+<section class="chapter warm" id="copycraft">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-tag">03 · COPYCRAFT 轻墨</div>
+      <h2>写一次稿，发三个平台。</h2>
+      <p>同一份文稿，自动输出小红书 3:4 封面卡片、公众号内联排版和抖音口播提词器。</p>
+    </div>
+
+    <div class="stage">
+      <div class="chrome"><i></i><i></i><i></i><span>轻墨 CopyCraft · 一稿三吃实时预览</span></div>
+      <div class="cc-stage">
+        <div class="cc-grid">
+          <div class="cc-card cc-xhs">
+            <div class="k">小红书 · 3:4 封面卡片</div>
+            <h4>做 AI 产品别只写 Demo，这 3 件事更关键</h4>
+            <ul>
+              <li>01 · 先定测试集，再调提示词</li>
+              <li>02 · 外部接口必须有超时兜底</li>
+              <li>03 · 能公网打开，才算真完成</li>
+            </ul>
+          </div>
+
+          <div class="cc-card cc-mp">
+            <div>
+              <div class="k">公众号 · 内联 HTML 排版</div>
+              <h4>为什么你的 AI 项目总停在本地 Demo？</h4>
+              <p>很多项目跑通一次模型调用就结束了，但真实用户一上来，就会遇到检索漏召回、并发超时、重复计费这些工程问题。</p>
+              <div class="quote">真正拉开差距的，往往不是换了哪个新模型，而是评测、降级和可排查的日志链路。</div>
+            </div>
+            <div style="font-size:12px;color:#9ca3af;margin-top:14px">一键复制内联样式，直接粘贴到公众号后台</div>
+          </div>
+
+          <div class="cc-card cc-dy">
+            <div class="k">抖音 · 口播提词器</div>
+            <div class="lines">
+              <div>做 AI 项目最容易踩的坑，</div>
+              <b>不是模型不够强，而是没有兜底。</b>
+              <div>今天用 30 秒，</div>
+              <div>拆给你看上线前必做的三件事……</div>
+            </div>
+            <div class="speed"><span>语速 220 字/分</span><span>预计 00:38</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="pt"><b>结构化多端重排</b><span>同一份源稿按平台阅读习惯自动拆分标题、卡片要点与口播节奏。</span></div>
+      <div class="pt"><b>内置 Agent Skills</b><span>把排版规则和平台规范封装为可复用的 Skill 套件，直接接入 Agent 工作流。</span></div>
+      <div class="pt"><b>零样式丢失复制</b><span>公众号导出自带内联 CSS，复制进后台直接保留排版效果。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 YOUGUO ================= -->
+<section class="chapter" id="youguo">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-tag">04 · 游果短戏 YOUGUO SHORT GAMES</div>
+      <h2>选好模板，让 AI 现场改游戏。</h2>
+      <p>基于开源引擎二次开发的本地小游戏工坊，通过 MCP 接入本地 AI Agent，一边改玩法一边实时预览。</p>
+    </div>
+
+    <div class="stage">
+      <div class="chrome"><i></i><i></i><i></i><span>Youguo Game Studio · 本地预览 + MCP Agent</span></div>
+      <div class="game-grid">
+        <div class="game-view">
+          <img src="assets/game.jpg" alt="游果短戏 2D 平台跳跃游戏预览">
+          <div class="game-pill" id="game-badge">实时预览 · 60 FPS · 草稿已同步</div>
+        </div>
+        <div class="game-agent">
+          <div>
+            <h4>点一条指令，看看 Agent 怎么改草稿：</h4>
+            <div class="cmd-list" id="cmd-list">
+              <button class="cmd-btn active" data-i="0">“把主角跳跃高度调高 30%，手感更轻快”</button>
+              <button class="cmd-btn" data-i="1">“在中间悬浮平台上方加一排弧形金币”</button>
+              <button class="cmd-btn" data-i="2">“把史莱姆移速放慢，适合新手第一关”</button>
+            </div>
+          </div>
+          <div class="diff-box" id="diff-box">
+            <div class="del">- jumpVelocity: -420, gravity: 1180</div>
+            <div class="add">+ jumpVelocity: -545, gravity: 1080</div>
+            <div class="ok">✓ MCP 已写入 player.ts · 热重载完成（180ms）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="pt"><b>本地 MCP 联动</b><span>支持 Claude Code / Codex 通过 stdio MCP 直接读写同一份游戏工程。</span></div>
+      <div class="pt"><b>20 套离线模板</b><span>基于 Apache-2.0 OpenGame 净化与二次开发，去遥测、开箱即玩。</span></div>
+      <div class="pt"><b>工程化批产脚本</b><span>内置图形化控制台、广告钩子注入与一键打包脚本，打通小游戏交付链路。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>有想法，聊聊怎么落地。</h2>
+    <p>AI 应用开发、全栈产品原型、技术交流，或者有合适的团队机会，都欢迎直接联系。</p>
+    <div class="foot-cta">
+      <a class="foot-btn primary" href="https://github.com/bin666-grace" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+      <a class="foot-btn" href="#top">回到顶部 ↑</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bin</span>
+      <span>React / TypeScript · FastAPI / Node.js · RAG / Agent</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 1. BinAi interactive Q&A switcher
+  const qaData = [
+    {
+      q: "这款户外电源保修多久？",
+      a: '整机提供 <b>24 个月</b>标准质保<span class="cite">1</span>，磷酸铁锂电芯额外享有 <b>36 个月</b>质保<span class="cite">2</span>；非官方适配器导致的损坏不在免费保修范围内<span class="cite">2</span>。',
+      src: ["📄 产品说明书_v3.pdf · P12", "📄 售后质保政策.docx · 第 4 条"]
+    },
+    {
+      q: "能直接接 200W 太阳能板充电吗？",
+      a: '支持。A2 Pro 配备 XT60 太阳能输入口，电压范围 <b>12–60V / 最大 400W</b><span class="cite">1</span>，可直接接入单块或并联两块 200W 折叠太阳能板<span class="cite">2</span>。',
+      src: ["📄 产品说明书_v3.pdf · P06 电气参数", "📄 太阳能配件兼容表.xlsx · 行 14"]
+    },
+    {
+      q: "上架 Amazon US 前有哪些合规项要注意？",
+      a: '规则库检测到 2 项必核点：标题不得含绝对化词 <code>100% Waterproof</code><span class="cite">1</span>；锂电池类目需提前上传 <b>UN38.3 运输报告</b> 与 MSDS<span class="cite">2</span>。',
+      src: ["📋 Amazon US 刊登规则库 · R-019", "📋 危险品合规词典 · v2.4"]
+    }
+  ];
+  document.querySelectorAll("#qa-tabs .qa-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#qa-tabs .qa-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = qaData[+btn.dataset.i];
+      document.getElementById("qa-q").textContent = d.q;
+      document.getElementById("qa-a").innerHTML = d.a;
+      document.getElementById("qa-src").innerHTML = d.src.map(s => `<span>${s}</span>`).join("");
+    });
+  });
+
+  // 2. ComicFlow storyboard player
+  const frames = [
+    { img: "assets/comic-1.jpg", title: "镜头 01 · 雨夜霓虹街道", sub: "“雨越下越大，最后一件加急件必须在零点前送到。”" },
+    { img: "assets/comic-2.jpg", title: "镜头 02 · 屋檐下的发光包裹", sub: "“她停在店铺屋檐下，怀里的包裹缝隙透出微光。”" },
+    { img: "assets/comic-3.jpg", title: "镜头 03 · 特写 · 惊愕", sub: "“寄件人那一栏，写着她自己的名字。”" },
+    { img: "assets/comic-4.jpg", title: "镜头 04 · 金光洒满雨巷", sub: "“封条松开的瞬间，温暖的金光照亮了整条雨巷。”" }
+  ];
+  let curFrame = 0, timer = null;
+  function showFrame(i) {
+    curFrame = i;
+    document.getElementById("comic-img").src = frames[i].img;
+    document.getElementById("comic-title").textContent = frames[i].title;
+    document.getElementById("comic-sub").textContent = frames[i].sub;
+    document.querySelectorAll("#comic-strip .frame-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+  }
+  document.querySelectorAll("#comic-strip .frame-btn").forEach(btn => {
+    btn.addEventListener("click", () => { showFrame(+btn.dataset.i); });
+  });
+  const playBtn = document.getElementById("comic-play");
+  playBtn.addEventListener("click", () => {
+    if (timer) {
+      clearInterval(timer); timer = null; playBtn.textContent = "▶ 自动轮播分镜";
+    } else {
+      playBtn.textContent = "⏸ 暂停轮播";
+      timer = setInterval(() => showFrame((curFrame + 1) % frames.length), 2400);
+    }
+  });
+
+  // 3. Youguo MCP Agent command preview
+  const cmds = [
+    { del: "- jumpVelocity: -420, gravity: 1180", add: "+ jumpVelocity: -545, gravity: 1080", ok: "✓ MCP 已写入 player.ts · 热重载完成（180ms）", badge: "实时预览 · 跳跃力度 +30%" },
+    { del: "- coins: [ [320, 260], [360, 260] ]", add: "+ coins: arcPoints({ cx: 420, cy: 190, r: 90, count: 6 })", ok: "✓ MCP 已更新 level-1.json · 新增 6 枚弧形金币", badge: "实时预览 · 关卡 1 已更新" },
+    { del: "- slime.patrolSpeed = 110", add: "+ slime.patrolSpeed = 65  // 新手引导关卡", ok: "✓ MCP 已写入 enemies.ts · 碰撞箱同步校验通过", badge: "实时预览 · 史莱姆降速 40%" }
+  ];
+  document.querySelectorAll("#cmd-list .cmd-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cmd-list .cmd-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const c = cmds[+btn.dataset.i];
+      document.getElementById("diff-box").innerHTML = `<div class="del">${c.del}</div><div class="add">${c.add}</div><div class="ok">${c.ok}</div>`;
+      document.getElementById("game-badge").textContent = c.badge;
+    });
+  });
+</script>
+</body>
+</html>
